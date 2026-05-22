@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exam Instructions</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+      background:#f4f6f9;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .container{
+      background:white;
+      width:90%;
+      max-width:700px;
+      padding:40px;
+      border-radius:16px;
+      box-shadow:0 4px 20px rgba(0,0,0,0.1);
+      text-align:center;
+    }
+
+    h1{
+      color:#222;
+      margin-bottom:20px;
+    }
+
+    .info{
+      background:#eef4ff;
+      border-left:5px solid #2d6cdf;
+      padding:18px;
+      border-radius:8px;
+      text-align:left;
+      margin-bottom:25px;
+      line-height:1.7;
+    }
+
+    .countdown{
+      font-size:18px;
+      font-weight:bold;
+      color:#d62828;
+      margin-top:20px;
+    }
+
+    .button{
+      display:none;
+      margin-top:30px;
+      padding:14px 28px;
+      background:#2d6cdf;
+      color:white;
+      text-decoration:none;
+      border-radius:10px;
+      font-size:16px;
+      font-weight:bold;
+    }
+
+    .button:hover{
+      background:#1f56b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Exam Instructions</h1>
+
+    <div class="info">
+      <p><strong>Please read carefully:</strong></p>
+
+      <ul>
+        <li>The question link will be provided by the teacher or proctor.</li>
+        <li>Please prepare your device and internet connection.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <script>
+    let timeLeft = 10;
+    const timer = document.getElementById("timer");
+    const button = document.getElementById("examButton");
+
+    const countdown = setInterval(() => {
+      timeLeft--;
+      timer.textContent = timeLeft;
+
+      if(timeLeft <= 0){
+        clearInterval(countdown);
+        document.querySelector(".countdown").innerHTML =
+          "Exam link is ready";
+        button.style.display = "inline-block";
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
